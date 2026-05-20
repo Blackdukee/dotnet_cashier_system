@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="0" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LoginTitle" xml:space="preserve">
+    <value>محطة نظام الكاشير البيعي</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="LoginError" xml:space="preserve">
+    <value>اسم المستخدم أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="ShiftActive" xml:space="preserve">
+    <value>الوردية النشطة</value>
+  </data>
+  <data name="OpenShift" xml:space="preserve">
+    <value>فتح الوردية</value>
+  </data>
+  <data name="CloseShift" xml:space="preserve">
+    <value>إغلاق الوردية</value>
+  </data>
+  <data name="OpeningBalance" xml:space="preserve">
+    <value>رصيد الافتتاح (ج.م)</value>
+  </data>
+  <data name="ClosingBalance" xml:space="preserve">
+    <value>رصيد الإغلاق (ج.م)</value>
+  </data>
+  <data name="Cart" xml:space="preserve">
+    <value>سلة المشتريات</value>
+  </data>
+  <data name="SearchProducts" xml:space="preserve">
+    <value>امسح الباركود أو ابحث عن المنتج...</value>
+  </data>
+  <data name="Barcode" xml:space="preserve">
+    <value>الباركود</value>
+  </data>
+  <data name="ProductName" xml:space="preserve">
+    <value>اسم الصنف</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>السعر (ج.م)</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="Vat" xml:space="preserve">
+    <value>الضريبة</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>المجموع</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>المجموع الفرعي</value>
+  </data>
+  <data name="VatTotal" xml:space="preserve">
+    <value>إجمالي الضريبة</value>
+  </data>
+  <data name="TotalAmount" xml:space="preserve">
+    <value>الإجمالي الكلي</value>
+  </data>
+  <data name="CashReceived" xml:space="preserve">
+    <value>المبلغ المدفوع</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>المبلغ المتبقي</value>
+  </data>
+  <data name="Checkout" xml:space="preserve">
+    <value>دفع وإنهاء (F12)</value>
+  </data>
+  <data name="VoidItem" xml:space="preserve">
+    <value>حذف الصنف (Del)</value>
+  </data>
+  <data name="ClearCart" xml:space="preserve">
+    <value>تفريغ السلة</value>
+  </data>
+  <data name="PrinterStatus" xml:space="preserve">
+    <value>طابعة الفواتير</value>
+  </data>
+  <data name="CashDrawerStatus" xml:space="preserve">
+    <value>درج النقدية</value>
+  </data>
+  <data name="SystemSettings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="AdminPanel" xml:space="preserve">
+    <value>إدارة المنتجات والمستخدمين</value>
+  </data>
+  <data name="ProductsCatalog" xml:space="preserve">
+    <value>دليل المنتجات</value>
+  </data>
+  <data name="CurrentStock" xml:space="preserve">
+    <value>المخزون</value>
+  </data>
+  <data name="AddProduct" xml:space="preserve">
+    <value>إضافة منتج</value>
+  </data>
+  <data name="EditProduct" xml:space="preserve">
+    <value>تعديل منتج</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>الصلاحية</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="ProductSearchTitle" xml:space="preserve">
+    <value>البحث بالباركود / دليل الأصناف</value>
+  </data>
+  <data name="VirtualReceipt" xml:space="preserve">
+    <value>سجل طابعة الفواتير الافتراضية</value>
+  </data>
+  <data name="ShiftRequired" xml:space="preserve">
+    <value>يجب فتح وردية أولاً لإجراء عمليات البيع!</value>
+  </data>
+</root>

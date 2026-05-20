@@ -1,0 +1,248 @@
+<Window x:Class="dotnet_cashier_system.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:dotnet_cashier_system"
+        xmlns:vm="clr-namespace:DotnetCashierSystem.ViewModels"
+        xmlns:views="clr-namespace:DotnetCashierSystem.Views"
+        mc:Ignorable="d"
+        Title="Point of Sale Terminal" 
+        Height="760" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}"
+        FlowDirection="{Binding FlowDirectionString}">
+
+    <Window.Resources>
+        <!-- Dynamic MVVM View Templates Router -->
+        <DataTemplate DataType="{x:Type vm:LoginViewModel}">
+            <views:LoginView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CartViewModel}">
+            <views:CartView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InventoryViewModel}">
+            <views:InventoryView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOP HEADER PANEL (Visible only when logged in) -->
+        <Border Grid.Row="0" Background="#161A22" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Visible"/>
+                    <Style.Triggers>
+                        <!-- Hide menu bar on LoginView -->
+                        <DataTrigger Binding="{Binding IsLoggedIn}" Value="False">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+
+            <Grid>
+                <!-- Left Section: App Logo & Navigation Links -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <TextBlock Text="🛒 RETAIL POS"
+                               FontFamily="{StaticResource AppFont}"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               VerticalAlignment="Center"/>
+
+                    <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Background="{StaticResource BorderBrush}" Margin="15,0,0,0"/>
+
+                    <!-- Navigation Links -->
+                    <Button Content="{Binding DataContext.Localization.Cart, RelativeSource={RelativeSource AncestorType=Window}}"
+                            Command="{Binding NavigateToCartCommand}"
+                            Style="{StaticResource FlatButton}"
+                            Background="Transparent"
+                            Foreground="{StaticResource TextBrush}"
+                            Height="32" Padding="10,0" Margin="15,0,0,0"/>
+
+                    <Button Content="{Binding DataContext.Localization.AdminPanel, RelativeSource={RelativeSource AncestorType=Window}}"
+                            Command="{Binding NavigateToInventoryCommand}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource StringToVisibilityConverter}, FallbackValue=Collapsed}"
+                            Style="{StaticResource FlatButton}"
+                            Background="Transparent"
+                            Foreground="{StaticResource TextBrush}"
+                            Height="32" Padding="10,0" Margin="15,0,0,0"/>
+                </StackPanel>
+
+                <!-- Right Section: User details, Shift indicators, and Language Toggles -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    
+                    <!-- Shift Status indicator -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="10" Height="10" CornerRadius="5">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="{StaticResource DangerBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsShiftActive}" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource SuccessBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                        </Border>
+
+                        <TextBlock Text="{Binding DataContext.Localization.ShiftActive, RelativeSource={RelativeSource AncestorType=Window}}"
+                                   FontFamily="{StaticResource AppFont}"
+                                   FontSize="13"
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        
+                        <!-- Open / Close Shift buttons -->
+                        <Button Content="{Binding DataContext.Localization.OpenShift, RelativeSource={RelativeSource AncestorType=Window}}"
+                                Command="{Binding TriggerOpenShiftPromptCommand}"
+                                Visibility="{Binding IsShiftActive, Converter={StaticResource StringToVisibilityConverter}, ConverterParameter=invert, FallbackValue=Visible}"
+                                Style="{StaticResource FlatButton}"
+                                Background="#1E2330"
+                                BorderBrush="{StaticResource BorderBrush}"
+                                BorderThickness="1"
+                                Height="28" Padding="8,0" FontSize="11" Margin="6,0,0,0"/>
+
+                        <Button Content="{Binding DataContext.Localization.CloseShift, RelativeSource={RelativeSource AncestorType=Window}}"
+                                Command="{Binding TriggerOpenShiftPromptCommand}"
+                                Visibility="{Binding IsShiftActive, Converter={StaticResource StringToVisibilityConverter}, FallbackValue=Collapsed}"
+                                Style="{StaticResource FlatDangerButton}"
+                                Height="28" Padding="8,0" FontSize="11" Margin="6,0,0,0"/>
+                    </StackPanel>
+
+                    <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Background="{StaticResource BorderBrush}" Margin="12,0,0,0"/>
+
+                    <!-- Active Cashier display name -->
+                    <TextBlock Text="{Binding CurrentUser.Name}"
+                               FontFamily="{StaticResource AppFont}"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextBrush}"
+                               VerticalAlignment="Center" Margin="12,0,0,0"/>
+
+                    <!-- Language Switcher -->
+                    <Button Command="{Binding ToggleLanguageCommand}"
+                            Background="#1E2330"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            Height="30" Padding="12,0" FontSize="12" Margin="12,0,0,0">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource FlatButton}">
+                                <Setter Property="Content" Value="{Binding DataContext.Localization.Arabic, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Localization.CurrentLanguage}" Value="ar">
+                                        <Setter Property="Content" Value="{Binding DataContext.Localization.English, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <!-- Log out -->
+                    <Button Content="{Binding DataContext.Localization.Logout, RelativeSource={RelativeSource AncestorType=Window}}"
+                            Command="{Binding LogoutCommand}"
+                            Style="{StaticResource FlatDangerButton}"
+                            Height="30" Padding="10,0" FontSize="12" Margin="12,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- VIEW PORT AREA (Renders current ViewModel) -->
+        <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}"/>
+
+        <!-- SHIFT CONTROL MODAL POPUP -->
+        <Grid Grid.RowSpan="2" 
+              Background="#A0000000"
+              Visibility="{Binding ShowShiftModal, Converter={StaticResource StringToVisibilityConverter}, FallbackValue=Collapsed}">
+            <Border Style="{StaticResource PremiumCard}"
+                    Width="360" Height="260"
+                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                    Background="#1E2330"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1">
+                
+                <Grid>
+                    <!-- Open Shift layout -->
+                    <StackPanel Visibility="{Binding IsShiftActive, Converter={StaticResource StringToVisibilityConverter}, ConverterParameter=invert, FallbackValue=Visible}">
+                        <TextBlock Text="START CASHIER SHIFT"
+                                   FontFamily="{StaticResource AppFont}"
+                                   FontSize="15"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextBrush}"
+                                   HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                        <Separator Background="{StaticResource BorderBrush}" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="{Binding DataContext.Localization.OpeningBalance, RelativeSource={RelativeSource AncestorType=Window}}"
+                                   FontFamily="{StaticResource AppFont}"
+                                   FontSize="13"
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   HorizontalAlignment="Left" Margin="0,0,0,6"/>
+                        
+                        <TextBox Text="{Binding ShiftOpeningCash, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:N2}}"
+                                 Style="{StaticResource FlatTextBox}"
+                                 Height="38" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                        <Border Background="#2D191E" BorderBrush="#EF4444" BorderThickness="1" CornerRadius="6" Padding="6" 
+                                Visibility="{Binding ShiftErrorMessage, Converter={StaticResource StringToVisibilityConverter}, FallbackValue=Collapsed}" Margin="0,0,0,12">
+                            <TextBlock Text="{Binding ShiftErrorMessage}" Foreground="#FCA5A5" FontFamily="{StaticResource AppFont}" FontSize="12" TextWrapping="Wrap"/>
+                        </Border>
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button Grid.Column="0" Content="{Binding DataContext.Localization.Cancel, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding CancelShiftPromptCommand}" Style="{StaticResource FlatButton}" Background="#161A22" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Height="36" Margin="0,0,5,0"/>
+                            <Button Grid.Column="1" Content="OPEN SHIFT" Command="{Binding OpenShiftCommand}" Style="{StaticResource FlatSuccessButton}" Height="36" Margin="5,0,0,0"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Close Shift layout -->
+                    <StackPanel Visibility="{Binding IsShiftActive, Converter={StaticResource StringToVisibilityConverter}, FallbackValue=Collapsed}">
+                        <TextBlock Text="CLOSE ACTIVE SHIFT"
+                                   FontFamily="{StaticResource AppFont}"
+                                   FontSize="15"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextBrush}"
+                                   HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                        <Separator Background="{StaticResource BorderBrush}" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="{Binding DataContext.Localization.ClosingBalance, RelativeSource={RelativeSource AncestorType=Window}}"
+                                   FontFamily="{StaticResource AppFont}"
+                                   FontSize="13"
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   HorizontalAlignment="Left" Margin="0,0,0,6"/>
+                        
+                        <TextBox Text="{Binding ShiftClosingCash, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:N2}}"
+                                 Style="{StaticResource FlatTextBox}"
+                                 Height="38" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                        <Border Background="#2D191E" BorderBrush="#EF4444" BorderThickness="1" CornerRadius="6" Padding="6" 
+                                Visibility="{Binding ShiftErrorMessage, Converter={StaticResource StringToVisibilityConverter}, FallbackValue=Collapsed}" Margin="0,0,0,12">
+                            <TextBlock Text="{Binding ShiftErrorMessage}" Foreground="#FCA5A5" FontFamily="{StaticResource AppFont}" FontSize="12" TextWrapping="Wrap"/>
+                        </Border>
+
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button Grid.Column="0" Content="{Binding DataContext.Localization.Cancel, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding CancelShiftPromptCommand}" Style="{StaticResource FlatButton}" Background="#161A22" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Height="36" Margin="0,0,5,0"/>
+                            <Button Grid.Column="1" Content="CLOSE SHIFT" Command="{Binding CloseShiftCommand}" Style="{StaticResource FlatDangerButton}" Height="36" Margin="5,0,0,0"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

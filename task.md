@@ -1,0 +1,93 @@
+# Task Checklist: .NET WPF Cashier System Implementation
+
+- [x] **Phase 1: Project Initialization & Infrastructure**
+  - [x] Initialize WPF Project targeting .NET 10 (`dotnet new wpf`)
+  - [x] Install Nuget Packages:
+    - [x] `CommunityToolkit.Mvvm` (MVVM Toolkit)
+    - [x] `MaterialDesignThemes` and `MaterialDesignColors` (Modern UI)
+    - [x] `Microsoft.EntityFrameworkCore.Sqlite` (SQLite database)
+    - [x] `Microsoft.EntityFrameworkCore.Design` (EF tools support)
+    - [x] `BCrypt.Net-Next` (Password hashing)
+    - [x] `System.IO.Ports` (Serial hardware support)
+  - [x] Configure `App.xaml.cs` to force Software Rendering mode if needed or supported
+  - [x] Set up directory structure (`Database/`, `Services/`, `ViewModels/`, `Views/`, `Resources/`)
+  - [x] Implement Localization Resources:
+    - [x] English strings resource (`Strings.resx`)
+    - [x] Arabic strings resource (`Strings.ar.resx`)
+  - [x] Set up global application style dictionary with performance overrides (No ripple, flat shadows)
+
+- [x] **Phase 2: Database Schema & Entity Framework Core**
+  - [x] Define Entity Models:
+    - [x] `User` (Id, Username, PasswordHash, Role)
+    - [x] `Product` (Id, Barcode, NameEn, NameAr, Price, VatRate, CurrentStock, IsActive)
+    - [x] `Shift` (Id, CashierId, OpenedAt, ClosedAt, OpeningCash, ClosingCash)
+    - [x] `Sale` (Id, ShiftId, ReceiptNumber, Subtotal, VatTotal, TotalAmount, CashReceived, ChangeGiven, CreatedAt)
+    - [x] `SaleItem` (Id, SaleId, ProductId, Quantity, UnitPrice, VatRate, Total)
+    - [x] `StockMovement` (Id, ProductId, QuantityBefore, QuantityAfter, QuantityChange, Reason, CreatedAt)
+  - [x] Implement `CashierDbContext`:
+    - [x] Define DB Sets for all entities
+    - [x] Apply unique index on `Product.Barcode` and `User.Username`
+    - [x] Implement fluent constraints (e.g. `decimal(18,2)`)
+  - [x] Implement Database Initializer (`DatabaseInitializer.cs`) with pre-seeded values:
+    - [x] Hashed Admin user credentials
+    - [x] Hashed Cashier user credentials
+    - [x] Initial bilingual product catalog (with barcodes)
+  - [x] Verify DB creation works on startup using `Database.EnsureCreated()`
+
+- [x] **Phase 3: Core MVVM ViewModels**
+  - [x] Implement `ViewModelBase` with Dependency Injection capabilities
+  - [x] Implement `LoginViewModel` to handle authentication using BCrypt verification
+  - [x] Implement `MainViewModel` to orchestrate shell logic:
+    - [x] Manage active user and shift state
+    - [x] Handle English/Arabic localization changing and FlowDirection toggles
+    - [x] Handle page navigation (Login <-> Cart <-> Inventory/Admin)
+  - [x] Implement `CartViewModel`:
+    - [x] Maintain virtualizable `ObservableCollection` of cart lines
+    - [x] Real-time total, subtotal, and VAT decimal computations (precision calculation)
+    - [x] Barcode scanning input handling command
+    - [x] Checkout command: wrapped in `IDbContextTransaction`
+      - [x] Generate `RCP-YYYYMMDD-NNNN` sequential code
+      - [x] Adjust product stock & insert stock movement records
+      - [x] Save Sale and SaleItems to SQLite
+      - [x] Trigger Hardware printing and cash drawer kick
+  - [x] Implement `InventoryViewModel`:
+    - [x] View product list using `.AsNoTracking()` to limit memory overhead
+    - [x] Add/Edit products and update current stock (Restock movements)
+
+- [x] **Phase 4: Bilingual UI & Optimizations**
+  - [x] Design Modern Dark Theme `MainWindow.xaml`:
+    - [x] Left checkout interface (65% width)
+    - [x] Right action-panel, stats, keyboard commands guide, and Virtual Thermal Printer simulator (35% width)
+    - [x] Layout root `FlowDirection` binding
+  - [x] Implement `LoginView.xaml`:
+    - [x] Minimalist sleek card layout
+    - [x] Password box helper to allow safe MVVM password binding
+  - [x] Implement `CartView.xaml`:
+    - [x] Flat visual tree design
+    - [x] DataGrid cart table with `VirtualizingStackPanel` and recycling enabled
+    - [x] NumericUpDown column customization
+    - [x] Bind keyboard shortcuts: `F12` for Checkout, `Delete` for voiding items
+  - [x] Implement `InventoryView.xaml` with product catalog, search filtering, and restock options
+
+- [x] **Phase 5: Native Hardware Integrations & Simulation System**
+  - [x] Implement Barcode Hook in `MainWindow.xaml.cs`:
+    - [x] `PreviewKeyDown` global window event listener
+    - [x] Rapid keystroke filter (< 50ms buffer time) for keyboard emulator scanner
+    - [x] Forward scans to CartViewModel and mark events as handled
+  - [x] Implement ESC/POS Serial Port service:
+    - [x] Port communication settings
+    - [x] Command sequence builders (Init, Cut, Kick Drawer)
+  - [x] Implement Bilingual ESC/POS Text Processor:
+    - [x] Reverse Arabic character sequences
+    - [x] Perform Arabic glyph shaping (Presentation Forms-B)
+    - [x] Convert characters to target Code Page 864 bytes
+  - [x] Implement **Virtual Thermal Printer Component**:
+    - [x] Overlay or side-panel rendering real-time formatted print outputs
+    - [x] Popup animation triggered on cash drawer RJ11 pulse simulation
+
+- [x] **Phase 6: Verification & Profiling**
+  - [x] Run mock cashier checkout workflow to verify database transaction commits and rollbacks
+  - [x] Test barcode keyboard simulator inputs
+  - [x] Test bilingual layout switching and correct Arabic text reversal in both UI and ESC/POS outputs
+  - [x] Build and profile memory usage: verify memory footprint is below 80MB under load (e.g. 100+ item transactions)
+  - [x] Generate comprehensive Walkthrough documentation
